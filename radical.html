@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Radical Function — MHF4U Project</title>
+  <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+  <script id="MathJax-script" async
+    src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js">
+  </script>
+  <style>
+    body {
+      margin:0; padding:0; overflow-x:hidden; 
+      font-family:"Orbitron","Helvetica Neue",Arial,sans-serif;
+      background:#0b0f1c; color:#e0e0ff;
+    }
+    canvas { position:fixed; top:0; left:0; z-index:0; }
+
+    /* Header/Nav same as index.html */
+    header nav {
+      position: fixed; top: 0; left:0; width:100%;
+      backdrop-filter: blur(10px);
+      background: rgba(20,25,40,0.6);
+      padding:14px 0; text-align:center;
+      box-shadow:0 0 20px rgba(0,150,255,0.1);
+      z-index:1000;
+    }
+    header nav a {
+      color: #9bc9ff; text-decoration:none;
+      margin:0 14px; font-weight:600;
+      letter-spacing:0.5px;
+      transition: color 0.3s,text-shadow 0.3s;
+    }
+    header nav a:hover { color:#fff; text-shadow:0 0 10px #3ab4ff; }
+
+    header { text-align:center; padding:100px 20px 60px; position:relative; z-index:1; }
+    header h1 { font-size:3em; color:#00c8ff; text-shadow:0 0 20px #00c8ff,0 0 40px #0090cc; }
+    header p { font-size:1.2em; opacity:0.8; }
+
+    main { max-width:1000px; margin:0 auto; padding:40px; position:relative; z-index:1; }
+    .function-card {
+      background: rgba(10,15,25,0.7);
+      border: 1px solid rgba(0,200,255,0.3);
+      border-radius:16px; box-shadow:0 0 30px rgba(0,200,255,0.1);
+      padding:40px; margin-bottom:60px; backdrop-filter: blur(10px);
+    }
+    .function-card h2 { color:#00c8ff; text-shadow:0 0 10px #00c8ff; margin-top:0; }
+    .function-card p { font-size:1.1em; line-height:1.6em; color:#e0e0ff; }
+    .function-card img { width:100%; max-width:400px; display:block; margin:20px auto; border-radius:12px; border:1px solid rgba(0,200,255,0.3); box-shadow:0 0 20px rgba(0,200,255,0.2);}
+    .future-module { margin:100px auto; max-width:900px; text-align:center; color:#666; padding:60px; border:1px dashed rgba(0,200,255,0.4); border-radius:16px; background: rgba(0,200,255,0.03);}
+    .future-module p { color:#00c8ff; font-size:1.2em; opacity:0.8;}
+    .btn { display:inline-block; text-decoration:none; background:#faf8f5; border:1px solid #d7cfc3; color:#333; padding:10px 14px; border-radius:8px; margin-top:20px;}
+    .btn:hover { background:#e6dbcf; transform:translateY(-2px);}
+  </style>
+</head>
+<body>
+  <canvas id="flowCanvas"></canvas>
+
+  <header>
+    <nav>
+       <a href="index.html">Home</a>
+      <a href="x-squared-inverse.html">\( \frac{1}{x^2} \)</a>
+      <a href="x-inverse.html">\( \frac{1}{x} \)</a>
+      <a href="trigonometric.html">Trigonometric</a>
+      <a href="sinusoidal.html">Sinusoidal</a>
+      <a href="radical.html">Radical</a>
+      <a href="quadratic.html">Quadratic</a>
+      <a href="polynomial.html">Polynomial</a>
+      <a href="logarithmic.html">Logarithmic</a>
+      <a href="exponential.html">Exponential</a>
+    </nav>
+
+    <h1>Radical Function</h1>
+    <p>Explore the square-root curve \( y = \sqrt{x} \) — starts at the base and gradually rises.</p>
+  </header>
+
+  <main>
+    <section class="function-card">
+      <h2>Real-world Photo</h2>
+      <img src="assets/images/radical.png" alt="Radical Ride">
+    </section>
+
+      <section class="function-card">
+  <h2>Desmos Model - sinusoidal</h2>
+  <iframe 
+    src="https://www.desmos.com/calculator/awdq1nh01y?embed"
+    width="100%" 
+    height="600" 
+    style="border:1px solid rgba(0,200,255,0.3); border-radius:12px; box-shadow:0 0 20px rgba(0,200,255,0.2);" 
+    frameborder="0" 
+    title="Desmos graph — x inverse">
+  </iframe>
+<section class="function-card">
+<section class="function-card">
+  <h2>Transformed Equation</h2>
+  <p>
+    Starting from the parent function <strong>y = √x</strong>, the function is transformed as follows:
+  </p>
+  <p>
+    <strong>Transformed Function:</strong><br>
+    y = -1.8 · \( \sqrt{x - 0.5} \) + 4
+  </p>
+  <p>
+    Here, the function is <strong>vertically flipped</strong>, <strong>stretched</strong> by a factor of 1.8, 
+    <strong>shifted right</strong> by 0.5 units, and <strong>shifted downward</strong> by 4 units 
+    to follow the descending slope of the ride. 
+    These transformations ensure the curve closely matches the ride’s real-world motion.
+  </p>
+</section>
+
+
+    <section class="function-card">
+  <h2>Transformations</h2>
+  <p>
+    The ride’s path resembles the standard <strong>square root curve</strong> but requires several transformations to match the descending slide:
+  </p>
+  <ol>
+    <li><strong>Reflection:</strong> The curve is vertically flipped to create a downward slope.</li>
+    <li><strong>Translation:</strong> Shifted right by 0.5 units and downward by 4 units to align with the slide’s start position.</li>
+    <li><strong>Scaling:</strong> Vertically stretched by a factor of 1.8 to match the steepness of the slide.</li>
+  </ol>
+  <p>Together, these transformations ensure the curve closely follows the ride’s real-world descending path.</p>
+</section>
+
+<section class="function-card">
+  <h2>Domain and Range</h2>
+  <p>
+    <strong>Parent Function \(f(x) = \sqrt{x}\):</strong><br>
+    Domain: \( x \in [0, \infty) \)<br>
+    Range: \( y \in [0, \infty) \)
+  </p>
+  <p>
+    <strong>Transformed Function \(y = -1.8 \cdot \sqrt{x - 0.5} + 4\):</strong><br>
+    Domain: \( x \in [0.5, \infty) \)<br>
+    Range: \( y \in (-\infty, 4] \)
+  </p>
+</section>
+
+
+
+
+
+
+    <div style="text-align:center;">
+      <a class="btn" href="index.html">← Back to Main Menu</a>
+    </div>
+  </main>
+
+  <script>
+    const canvas = document.getElementById('flowCanvas');
+    const ctx = canvas.getContext('2d');
+    let W = canvas.width = window.innerWidth;
+    let H = canvas.height = window.innerHeight;
+
+    function cubicRoot(x){ return Math.cbrt(x); }
+
+    class Particle{
+      constructor(){
+        this.reset();
+        this.tail = [];
+        this.hue = Math.random()*360;
+        this.brightness = Math.random()*60+50;
+        this.size = Math.random()*2+1;
+      }
+      reset(){
+        this.x = Math.random()*W;
+        this.y = H/2 + cubicRoot((Math.random()-0.5)*1000)*50;
+        this.speedX = (Math.random()*2-1)*0.8;
+      }
+      update(){
+        this.tail.push({x:this.x,y:this.y});
+        if(this.tail.length>30) this.tail.shift();
+        this.x += this.speedX;
+        this.y = H/2 + cubicRoot((this.x-W/2)/50)*50;
+        if(this.x>W+50) this.x=-50;
+        if(this.x<-50) this.x=W+50;
+        this.hue += 0.5;
+        if(this.hue>360) this.hue -= 360;
+      }
+      draw(ctx){
+        for(let i=0;i<this.tail.length-1;i++){
+          const p1 = this.tail[i];
+          const p2 = this.tail[i+1];
+          const alpha = i/this.tail.length;
+          ctx.strokeStyle = `hsla(${this.hue}, 100%, ${this.brightness}%, ${alpha})`;
+          ctx.lineWidth = this.size*(1-alpha);
+          ctx.beginPath();
+          ctx.moveTo(p1.x,p1.y);
+          ctx.lineTo(p2.x,p2.y);
+          ctx.stroke();
+        }
+        const last = this.tail[this.tail.length-1];
+        ctx.beginPath();
+        ctx.arc(last.x,last.y,this.size*3,0,2*Math.PI);
+        ctx.fillStyle = `hsla(${this.hue},100%,${this.brightness}%,0.2)`;
+        ctx.fill();
+      }
+    }
+
+    const particles = [];
+    for(let i=0;i<100;i++) particles.push(new Particle());
+
+    function animate(){
+      ctx.fillStyle='rgba(11,15,28,0.1)';
+      ctx.fillRect(0,0,W,H);
+      particles.forEach(p=>{p.update();p.draw(ctx);});
+      requestAnimationFrame(animate);
+    }
+    animate();
+
+    window.addEventListener('resize', ()=>{
+      W = canvas.width = window.innerWidth;
+      H = canvas.height = window.innerHeight;
+    });
+  </script>
+</body>
+</html>

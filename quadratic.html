@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Quadratic Function — MHF4U Project</title>
+  <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+  <script id="MathJax-script" async
+    src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+  <style>
+    body {
+      margin: 0; padding: 0; overflow-x: hidden;
+      font-family: "Rajdhani", "Orbitron", "Helvetica Neue", sans-serif;
+      color: #e0e7ff;
+      background: radial-gradient(ellipse at bottom, #0a0e1a, #000);
+    }
+    canvas#bgCanvas {
+      position: fixed; top: 0; left: 0;
+      width: 100%; height: 100%;
+      z-index: -1;
+      display: block;
+    }
+    header {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%;
+      backdrop-filter: blur(10px);
+      background: rgba(20, 25, 40, 0.6);
+      padding: 14px 0;
+      text-align: center;
+      box-shadow: 0 0 20px rgba(0, 150, 255, 0.1);
+      z-index: 1000;
+    }
+    nav a {
+      color: #9bc9ff;
+      text-decoration: none;
+      margin: 0 14px;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+      transition: color 0.3s, text-shadow 0.3s;
+    }
+    nav a:hover {
+      color: #fff;
+      text-shadow: 0 0 10px #3ab4ff;
+    }
+    main {
+      max-width: 1000px;
+      margin: 120px auto 40px;
+      padding: 40px;
+      position: relative;
+      z-index: 1;
+    }
+    .function-card {
+      background: rgba(10, 15, 25, 0.7);
+      border: 1px solid rgba(0,200,255,0.3);
+      border-radius:16px; 
+      box-shadow:0 0 30px rgba(0,200,255,0.1);
+      padding:40px; margin-bottom:60px; backdrop-filter: blur(10px);
+      position: relative;
+    }
+    .function-card h2 { 
+      color:#00c8ff; text-shadow:0 0 10px #00c8ff; margin-top:0; 
+    }
+    .function-card p { 
+      font-size:1.1em; line-height:1.6em; color:#e0e7ff; 
+    }
+    .function-card img { 
+      width:100%; max-width:400px; display:block; margin:20px auto; 
+      border-radius:12px; border:1px solid rgba(0,200,255,0.3); 
+      box-shadow:0 0 20px rgba(0,200,255,0.2);
+    }
+    .future-module { 
+      margin:100px auto; max-width:900px; text-align:center; color:#666; 
+      padding:60px; border:1px dashed rgba(0,200,255,0.4); 
+      border-radius:16px; background: rgba(0,200,255,0.03);
+    }
+    .future-module p { color:#00c8ff; font-size:1.2em; opacity:0.8;}
+    .btn { 
+      display:inline-block; text-decoration:none; background:#faf8f5; 
+      border:1px solid #d7cfc3; color:#333; padding:10px 14px; border-radius:8px; 
+      margin-top:20px;
+    }
+    .btn:hover { 
+      background:#e6dbcf; transform:translateY(-2px);
+    }
+    h1.page-title {
+      font-size: 3em; color: #00c8ff;
+      text-shadow: 0 0 20px #00c8ff, 0 0 40px #0090cc;
+      margin-top: 20px; text-align: center;
+    }
+    p.page-desc {
+      font-size: 1.2em; opacity: 0.8; text-align: center; margin-bottom: 60px;
+    }
+  </style>
+</head>
+<body>
+  <canvas id="bgCanvas"></canvas>
+
+  <header>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="x-squared-inverse.html">\( \frac{1}{x^2} \)</a>
+      <a href="x-inverse.html">\( \frac{1}{x} \)</a>
+      <a href="trigonometric.html">Trigonometric</a>
+      <a href="sinusoidal.html">Sinusoidal</a>
+      <a href="radical.html">Radical</a>
+      <a href="quadratic.html">Quadratic</a>
+      <a href="polynomial.html">Polynomial</a>
+      <a href="logarithmic.html">Logarithmic</a>
+      <a href="exponential.html">Exponential</a>
+    </nav>
+  </header>
+
+  <main>
+    <h1 class="page-title">Quadratic Function</h1>
+    <p class="page-desc">Parabolic curves — explore the symmetry and curvature of rides and paths.</p>
+
+    <section class="function-card">
+      <h2>Real-world Photo</h2>
+      <img src="assets/images/qua.png" alt="Quadratic Ride Example">
+    </section>
+
+          <section class="function-card">
+  <h2>Desmos Model - Quadratic</h2>
+  <iframe 
+    src="https://www.desmos.com/calculator/qdcokb1hvw?embed"
+    width="100%" 
+    height="600" 
+    style="border:1px solid rgba(0,200,255,0.3); border-radius:12px; box-shadow:0 0 20px rgba(0,200,255,0.2);" 
+    frameborder="0" 
+    title="Desmos graph — Quadratic">
+  </iframe>
+</section>
+
+<section class="function-card">
+  <h2>Transformed Equation</h2>
+  <p>
+    Starting from the parent function <strong>y = x²</strong>, the function is transformed as follows:
+  </p>
+  <p>
+    <strong>Transformed Function:</strong><br>
+    y = 0.8 · \( (0.6x)^2 \) - 3
+  </p>
+  <p>
+    Here, the function is <strong>vertically stretched</strong> by a factor of 0.8, 
+    <strong>horizontally compressed</strong> by a factor of 0.6, and 
+    <strong>shifted downward</strong> by 3 units to match the motion of the pirate ship ride. 
+    These transformations ensure the curve closely resembles the ride’s real-world swinging motion.
+  </p>
+</section>
+
+<section class="function-card">
+  <h2>Transformations</h2>
+  <p>
+    The ride’s path resembles the standard \(x^2\) curve but requires several transformations:
+  </p>
+  <ul>
+    <li>Vertical Stretch: Adjusts the amplitude of the swing to match the ride’s height.</li>
+    <li>Horizontal Compression: Widens the curve to reflect the full swing of the pirate ship.</li>
+    <li>Vertical Translation: Lowers the curve to align the bottom of the ride with the ground.</li>
+  </ul>
+  <p>
+    Together, these adjustments approximate the swinging motion of the pirate ship ride.
+  </p>
+</section>
+
+<section class="function-card">
+  <h2>Domain and Range</h2>
+  <p>
+    <strong>Parent Function:</strong><br>
+    Domain: x ∈ ℝ<br>
+    Range: y ∈ [0, ∞)
+  </p>
+  <p>
+    <strong>Transformed Function:</strong><br>
+    Domain: x ∈ ℝ — all real numbers<br>
+    Range: y ∈ [-3, ∞) — vertical stretch and downward shift
+  </p>
+</section>
+
+
+    <div style="text-align:center;">
+      <a class="btn" href="index.html">← Back to Main Menu</a>
+    </div>
+  </main>
+
+  <script>
+    const canvas = document.getElementById('bgCanvas');
+    const ctx = canvas.getContext('2d');
+    let width = canvas.width = window.innerWidth;
+    let height = canvas.height = window.innerHeight;
+
+    const curvePoints = [];
+    const curveCount = 120;
+    for(let i=0;i<curveCount;i++){
+      curvePoints.push({
+        t: Math.random()*width,
+        speed: 0.5+Math.random()*0.5,
+        r: 1+Math.random()*2,
+        color: `hsl(${Math.random()*360},80%,60%)`
+      });
+    }
+
+    const stars = [];
+    const starCount = 150;
+    for(let i=0;i<starCount;i++){
+      stars.push({
+        x: Math.random()*width,
+        y: Math.random()*height,
+        r: Math.random()*1.5,
+        alpha: Math.random(),
+        dAlpha: Math.random()*0.02
+      });
+    }
+
+    function draw() {
+      ctx.fillStyle = "rgba(10,15,28,0.15)";
+      ctx.fillRect(0,0,width,height);
+
+      // Stars
+      for(let s of stars){
+        s.alpha += s.dAlpha;
+        if(s.alpha>1 || s.alpha<0){ s.dAlpha*=-1; s.alpha+=s.dAlpha; }
+        ctx.fillStyle = `rgba(200,255,255,${s.alpha})`;
+        ctx.beginPath();
+        ctx.arc(s.x,s.y,s.r,0,Math.PI*2);
+        ctx.fill();
+      }
+
+      // Quadratic curve points
+      for(let p of curvePoints){
+        let a = 0.002;
+        let h = width/2;
+        let k = height/3;
+        let x = p.t;
+        let y = a*(x-h)*(x-h)+k;
+        y += Math.sin(Date.now()*0.002 + x*0.05)*15;
+
+        let gradient = ctx.createRadialGradient(x,y,0,x,y,p.r*6);
+        gradient.addColorStop(0,p.color);
+        gradient.addColorStop(1,"transparent");
+
+        ctx.fillStyle = gradient;
+        ctx.beginPath();
+        ctx.arc(x,y,p.r,0,Math.PI*2);
+        ctx.fill();
+
+        p.t += p.speed;
+        if(p.t>width+50) p.t=-50;
+      }
+
+      requestAnimationFrame(draw);
+    }
+
+    draw();
+
+    window.addEventListener('resize', ()=>{
+      width = canvas.width = window.innerWidth;
+      height = canvas.height = window.innerHeight;
+    });
+  </script>
+</body>
+</html>
